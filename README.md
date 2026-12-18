@@ -55,7 +55,7 @@ curl https://loopling.ai/v1/models
 | Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
 | Starts from | Text, a first frame, or reference images |
 | References | Up to 20 images, named `@Image1`, `@Image2`, … in the prompt |
-| Prompt | Always required, up to 4,000 characters |
+| Prompt | Always required, up to <!-- prices:start chars model=muse-video-2 -->10,000<!-- prices:end --> characters |
 | Sound | In every clip |
 
 ## What it does not take
