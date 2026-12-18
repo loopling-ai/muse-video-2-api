@@ -206,16 +206,25 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
     json={
         "model": "muse-video-2",
-        "prompt": "The man from @Image1 walks into the café from @Image2 and orders at the counter",
-        "reference_image_urls": ["https://example.com/man.png", "https://example.com/cafe.png"],
+        "prompt": "The hot-air balloon from @Image1 drifts along the sea cliff from @Image2 at golden hour; its burner flares and gulls call below",
+        "reference_image_urls": [
+            "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
+            "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/sea-cliff.webp",
+        ],
         "aspect_ratio": "16:9",
         "resolution": "720p",
-        "duration": 10,
+        "duration": 4,
     },
 )
 res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
+
+Made with this example, as pasted: two images in, one 4-second clip with sound out. A clip this long costs <!-- prices:start cost model=muse-video-2 resolution=720p seconds=4 -->$0.25<!-- prices:end -->.
+
+| `@Image1` | `@Image2` | The clip (click to play) |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp" width="270" alt="Reference image 1: a hot-air balloon over green hills"> | <img src="https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/sea-cliff.webp" width="270" alt="Reference image 2: a grassy sea cliff at golden hour"> | <a href="assets/muse-video-2-balloon-sea-cliff.mp4"><img src="assets/muse-video-2-balloon-sea-cliff.webp" width="270" alt="The same balloon drifting along the same sea cliff, its burner lit and gulls below, made with Muse Video 2"></a> |
 
 ### From a first frame, in Python
 
@@ -231,10 +240,10 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
     json={
         "model": "muse-video-2",
-        "prompt": "The woman in the frame turns from the window and walks out into the rain",
-        "first_frame_url": "https://example.com/first.png",
+        "prompt": "The balloon's burner flares and it climbs as the mist drifts through the valley below",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
         "resolution": "720p",
-        "duration": 8,
+        "duration": 4,
     },
 )
 res.raise_for_status()

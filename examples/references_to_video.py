@@ -17,11 +17,14 @@ res = requests.post(
     headers=HEADERS,
     json={
         "model": "muse-video-2",
-        "prompt": "The man from @Image1 walks into the café from @Image2 and orders at the counter",
-        "reference_image_urls": ["https://example.com/man.png", "https://example.com/cafe.png"],
+        "prompt": "The hot-air balloon from @Image1 drifts along the sea cliff from @Image2 at golden hour; its burner flares and gulls call below",
+        "reference_image_urls": [
+            "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/balloon.webp",
+            "https://raw.githubusercontent.com/loopling-ai/comfyui-loopling-video/main/docs/references/sea-cliff.webp",
+        ],
         "aspect_ratio": "16:9",
         "resolution": "720p",
-        "duration": 10,
+        "duration": 4,
     },
 )
 res.raise_for_status()
@@ -37,5 +40,5 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-with open("cafe.mp4", "wb") as f:
+with open("balloon.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
