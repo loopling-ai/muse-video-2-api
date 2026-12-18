@@ -11,9 +11,11 @@ block moves only then, so a second run with the same catalog changes nothing.
 Kinds:
   table     models=all | id,id,...   Price per second by resolution, with each model's length.
   volume    model=id                 Volume tiers for one model, by resolution.
-  line      model=id                 One sentence: the model's pay-as-you-go price per second.
+  line      model=id [rate=with_video]   One sentence: the model's pay-as-you-go price per second
+                                     (with_video: of a clip made with a reference video).
   clip5     model=id                 One sentence: what a 5-second clip costs, by resolution.
-  siblings  self=id | prefix-* | none   Every other model on the same key, with where its code lives.
+  siblings  self=id | prefix-* | none [omit=node,film]
+                                     Every other model on the same key, with where its code lives.
   limits    models=all | id,id,...   What each model takes: resolutions, seconds, frames, references, tasks, sound.
 
 A model the catalog adds appears in `table models=all`, `limits models=all` and every `siblings` block on the
@@ -129,10 +131,15 @@ def render_volume(model: dict, day: str) -> str:
     return "\n".join([head, rule, *rows, "", tail])
 
 
-def render_line(model: dict) -> str:
-    prices = model["pricing"]["usd_payg_per_second"]
+def render_line(model: dict, rate: str = "") -> str:
+    """The pay-as-you-go price in one sentence; `rate=with_video`, the price of a clip made with a reference video."""
+    if rate not in ("", "with_video"):
+        raise CatalogError(f"unknown rate {rate!r}")
+    prices = model["pricing"].get("usd_payg_per_second_with_video" if rate else "usd_payg_per_second") or {}
+    if not prices:
+        raise CatalogError(f"{model['id']}: no price {rate or 'per second'}")
     parts = [f"{usd(prices[r])} a second at {res_label(r)}" if i == 0 else f"{usd(prices[r])} at {res_label(r)}"
-             for i, r in enumerate(resolutions(model))]
+             for i, r in enumerate(r for r in RES_ORDER if r in prices)]
     return joined(parts)
 
 
@@ -170,8 +177,13 @@ def length_of(model: dict) -> str:
     return f"{d['min']}–{d['max']} s" if "min" in d and "max" in d else "–"
 
 
-def render_siblings(models: list[dict], own: str, day: str) -> str:
-    """Every model the key also reaches, but the repository's own (`own`: an id, a `prefix-*`, or `none`)."""
+def render_siblings(models: list[dict], own: str, day: str, omit: str = "") -> str:
+    """Every model the key also reaches, but the repository's own (`own`: an id, a `prefix-*`, or `none`).
+
+    `omit=node`, `omit=film` or both drop the closing line that points at this repository itself."""
+    left_out = set(filter(None, omit.split(",")))
+    if left_out - {"node", "film"}:
+        raise CatalogError(f"unknown omit {omit!r}")
     others = [m for m in models if own == "none" or not fnmatch.fnmatchcase(m["id"], own)]
     if not others:
         raise CatalogError(f"no model beside {own!r}")
@@ -181,9 +193,10 @@ def render_siblings(models: list[dict], own: str, day: str) -> str:
         lowest = resolutions(m)[0]
         rows.append(f"| {m.get('label', m['id'])} | `{m['id']}` | {usd(prices[lowest])} at {res_label(lowest)} | {length_of(m)} | {code_link(m['id'])} |")
     tail = []
-    if own != "none":
+    if "node" not in left_out:
         tail.append(f"All of them as ComfyUI nodes: [{NODE_REPO}]({ORG}/{NODE_REPO}).")
-    tail.append(f"The finished film from one brief, on the same key: [Studio 1]({ORG}/{FILM_REPO}).")
+    if "film" not in left_out:
+        tail.append(f"The finished film from one brief, on the same key: [Studio 1]({ORG}/{FILM_REPO}).")
     tail.append(source_line(day))
     return "\n".join([
         "| Model | `model` | From, per second | Length | Code |",
@@ -239,11 +252,11 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
     if kind == "volume":
         return render_volume(one(params["model"]), day)
     if kind == "line":
-        return render_line(one(params["model"]))
+        return render_line(one(params["model"]), params.get("rate", ""))
     if kind == "clip5":
         return render_clip5(one(params["model"]))
     if kind == "siblings":
-        return render_siblings(list(catalog.values()), params["self"], day)
+        return render_siblings(list(catalog.values()), params["self"], day, params.get("omit", ""))
     if kind == "limits":
         ids = list(catalog) if params.get("models") == "all" else params["models"].split(",")
         return render_limits([one(i) for i in ids])
