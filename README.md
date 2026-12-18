@@ -97,13 +97,14 @@ s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
   s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r .status)
+    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
 done
 
-# 3. Download the MP4.
+# 3. Download the MP4, or say how it ended.
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o ferry.mp4
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
 ```
 
 ### Python
@@ -134,7 +135,9 @@ generation_id = res.json()["id"]
 
 # 2. Poll
 while True:
-    gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+    poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    poll.raise_for_status()
+    gen = poll.json()
     if gen["status"] == "succeeded":
         break
     if gen["status"] in ("failed", "cancelled"):
@@ -176,7 +179,9 @@ if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
 // 2. Poll
 let gen
 for (;;) {
-  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  const poll = await fetch(`${API}/${generation.id}`, { headers })
+  gen = await poll.json()
+  if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
   if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
   await new Promise((r) => setTimeout(r, 5000))
@@ -248,7 +253,7 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once. The price is dated: the [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds.
 
 **How do I get a Muse Video 2 API key?**
-Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up ($10 is the smallest), and create a key. No waitlist and no contract. Then send `"model": "muse-video-2"` to `POST /v1/video/generations`.
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "muse-video-2"` to `POST /v1/video/generations`.
 
 **How many reference images does Muse Video 2 take?**
 Up to 20 in one request, as `reference_image_urls`. Name them `@Image1`, `@Image2`, … in the prompt, in the order of the list. They cost nothing extra.
