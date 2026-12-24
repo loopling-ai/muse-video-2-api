@@ -17,7 +17,7 @@ Muse Video 2 by REST API: a prompt, a first frame, or up to 20 reference images 
 
 > A hot-air balloon drifts over misty green hills at sunrise; the burner flares and the basket rises toward the camera.
 
-## Price per second
+## Muse Video 2 API price per second
 
 <!-- prices:start table models=muse-video-2 -->
 | Model | `model` | 720p | Length |
@@ -258,23 +258,49 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What does the Muse Video 2 API cost per second?**
+### What is Muse Video 2?
+
+Muse Video 2 is Meta's video model. It turns text, a first frame, or up to 20 reference images into a clip of 4–30 seconds at 720p, always with sound. On the loopling API, its model id is `muse-video-2`.
+
+### What does the Muse Video 2 API cost per second?
+
 Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once. The price is dated: the [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds.
 
-**How do I get a Muse Video 2 API key?**
+### What does a 5-second, 10-second or 30-second Muse Video 2 video cost?
+
+A 5-second clip costs <!-- prices:start clip model=muse-video-2 seconds=5 -->$0.31 at 720p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=muse-video-2 seconds=10 -->$0.62 at 720p<!-- prices:end -->. A 30-second clip costs <!-- prices:start clip model=muse-video-2 seconds=30 -->$1.85 at 720p<!-- prices:end -->. Pay as you go.
+
+### What does $10 buy?
+
+About <!-- prices:start buys model=muse-video-2 usd=10 -->162 seconds at 720p<!-- prices:end -->. $10 is the smallest top-up.
+
+### How do I get a Muse Video 2 API key?
+
 Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "muse-video-2"` to `POST /v1/video/generations`.
 
-**How many reference images does Muse Video 2 take?**
+### How many reference images does Muse Video 2 take?
+
 Up to 20 in one request, as `reference_image_urls`. Name them `@Image1`, `@Image2`, … in the prompt, in the order of the list. They cost nothing extra.
 
-**Can Muse Video 2 start from an image?**
+### Can Muse Video 2 start from an image?
+
 Yes: send it as `first_frame_url` and the clip opens on it. It takes no last frame, and a first frame and reference images never go in one request.
 
-**How long can a Muse Video 2 clip be, and at what resolution?**
+### How long can a Muse Video 2 clip be, and at what resolution?
+
 4 to 30 seconds, in whole seconds, at `720p`, in six aspect ratios from `21:9` to `9:16`.
 
-**Can I turn the sound off?**
+### Can I turn the sound off?
+
 No. Every Muse Video 2 clip has sound, and `generate_audio: false` is refused.
+
+### Can Muse Video 2 edit or extend a clip?
+
+No. It makes new clips only. Seedance 2.6 does both, on the same key: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+
+### Can I call Muse Video 2 from Python or ComfyUI?
+
+Yes. From Python, send `POST /v1/video/generations` with `"model": "muse-video-2"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `muse-video-2` in their model dropdown and run on the same API key.
 
 ## What you don't pay for
 
@@ -295,13 +321,13 @@ Clips carry no watermark and are kept until you delete them.
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 
 All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
