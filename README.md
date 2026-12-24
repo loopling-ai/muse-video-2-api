@@ -1,13 +1,13 @@
 # Muse Video 2 API
 
+Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.
+
+> This price is dated. The [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds and what follows it.
+
 **Meta's model. Up to 20 images it follows, sound in every clip.**
 Muse Video 2 by REST API: a prompt, a first frame, or up to 20 reference images in; a 720p MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/muse-video-2) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
-
-Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.
-
-> This price is dated. The [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds and what follows it.
 
 ## Made on loopling
 
@@ -144,7 +144,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("ferry.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -187,7 +187,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('ferry.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -282,7 +282,7 @@ No. Every Muse Video 2 clip has sound, and `generate_audio: false` is refused.
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 
