@@ -14,7 +14,8 @@ Kinds:
   tiers     models=M [rate=with_video]   One row a model and resolution: its price per second at each volume tier.
   ladder    model=id seconds=5,10,... What a clip of each length costs, by resolution, each rounded up to the cent.
   money     models=M usd=N           The whole seconds N dollars buy, one row a model, by resolution, pay as you go.
-  volume    model=id                 Volume tiers for one model, by resolution.
+  volume    model=id                 Volume tiers for one model, by resolution; one line when every tier costs the same.
+  next      model=id                 The price announced for a later day, as one sentence; nothing once that day has come.
   line      model=id [rate=with_video]   One sentence: the model's pay-as-you-go price per second
                                      (with_video: of a clip made with a reference video).
   clip5     model=id                 One sentence: what a 5-second clip costs, by resolution.
@@ -203,6 +204,8 @@ def render_volume(model: dict, day: str) -> str:
     tiers = model["pricing"].get("volume_tiers") or []
     if not tiers:
         raise CatalogError(f"{model['id']}: no volume tiers")
+    if len({json.dumps(t.get("usd_payg_per_second"), sort_keys=True) for t in tiers}) == 1:
+        return f"The same price at every volume tier. {source_line(day)}"
     cols = resolutions(model)
     head = f"| Paid top-ups in the last 30 days | {BELOW_HEAD.get(model['id'], 'Below list')} | " + " | ".join(res_label(r) for r in cols) + " |"
     rule = "| --- | ---: | " + " | ".join("---:" for _ in cols) + " |"
@@ -229,6 +232,16 @@ def render_line(model: dict, rate: str = "") -> str:
     parts = [f"{usd(prices[r])} a second at {res_label(r)}" if i == 0 else f"{usd(prices[r])} at {res_label(r)}"
              for i, r in enumerate(r for r in RES_ORDER if r in prices)]
     return joined(parts)
+
+
+def render_next(model: dict) -> str:
+    """` From January 1, 2027, 00:00 UTC: $0.0840 at 720p.` while the catalog announces a price; then nothing."""
+    later = model["pricing"].get("next_price")
+    if not later:
+        return ""
+    start = dt.datetime.fromisoformat(later["from"].replace("Z", "+00:00"))
+    prices = later["usd_payg_per_second"]
+    return f" From {human_date(start.date())}, {start:%H:%M} UTC: {joined([f'{usd(prices[r])} at {res_label(r)}' for r in RES_ORDER if r in prices])}."
 
 
 def render_clip5(model: dict) -> str:
@@ -418,6 +431,8 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
         return render_money(many(params["models"]), params["usd"], day)
     if kind == "volume":
         return render_volume(one(params["model"]), day)
+    if kind == "next":
+        return render_next(one(params["model"]))
     if kind == "line":
         return render_line(one(params["model"]), params.get("rate", ""))
     if kind == "clip5":

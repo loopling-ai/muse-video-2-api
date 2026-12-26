@@ -1,8 +1,6 @@
 # Muse Video 2 API
 
-Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.
-
-> This price is dated. The [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds and what follows it.
+Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0840 at 720p.<!-- prices:end -->
 
 **Meta's model. Up to 20 images it follows, sound in every clip.**
 Muse Video 2 by REST API: a prompt, a first frame, or up to 20 reference images in; a 720p MP4 with sound out. One key, three calls.
@@ -277,7 +275,7 @@ Muse Video 2 is Meta's video model. It turns text, a first frame, or up to 20 re
 
 ### What does the Muse Video 2 API cost per second?
 
-Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once. The price is dated: the [model page](https://loopling.ai/developers/models/muse-video-2) says how long it holds.
+Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0840 at 720p.<!-- prices:end -->
 
 ### What does a 5-second, 10-second or 30-second Muse Video 2 video cost?
 
