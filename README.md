@@ -1,6 +1,6 @@
 # Muse Video 2 API
 
-Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0840 at 720p.<!-- prices:end -->
+Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, pay as you go, sound included.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0800 at 720p.<!-- prices:end -->
 
 **Meta's model. Up to 20 images it follows, sound in every clip.**
 Muse Video 2 by REST API: a prompt, a first frame, or up to 20 reference images in; a 720p MP4 with sound out. One key, three calls.
@@ -275,7 +275,7 @@ Muse Video 2 is Meta's video model. It turns text, a first frame, or up to 20 re
 
 ### What does the Muse Video 2 API cost per second?
 
-Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0840 at 720p.<!-- prices:end -->
+Pay as you go, Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once.<!-- prices:start next model=muse-video-2 --> From January 1, 2027, 00:00 UTC: $0.0800 at 720p.<!-- prices:end -->
 
 ### What does a 5-second, 10-second or 30-second Muse Video 2 video cost?
 
@@ -351,7 +351,7 @@ Clips carry no watermark and are kept until you delete them.
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 at 480p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
-| Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Kling 4.5 | `kling-4.5` | $0.0295 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.0905 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |

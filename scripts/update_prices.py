@@ -235,7 +235,7 @@ def render_line(model: dict, rate: str = "") -> str:
 
 
 def render_next(model: dict) -> str:
-    """` From January 1, 2027, 00:00 UTC: $0.0840 at 720p.` while the catalog announces a price; then nothing."""
+    """` From January 1, 2027, 00:00 UTC: $0.0800 at 720p.` while the catalog announces a price; then nothing."""
     later = model["pricing"].get("next_price")
     if not later:
         return ""
