@@ -1,6 +1,6 @@
 # Muse Video 2 API
 
-Muse Video 2 costs <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included.<!-- prices:start next model=muse-video-2 --><!-- prices:end -->
+loopling sells the Muse Video 2 API pay as you go, with no subscription: <!-- prices:start line model=muse-video-2 -->$0.0616 a second at 720p<!-- prices:end -->, sound included.<!-- prices:start next model=muse-video-2 --><!-- prices:end -->
 
 **Meta's model. Up to 20 images it follows, sound in every clip.**
 Muse Video 2 by REST API: a prompt, a first frame, or up to 20 reference images in; a 720p MP4 with sound out. One key, three calls.
