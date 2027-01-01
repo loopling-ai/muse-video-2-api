@@ -50,7 +50,7 @@ curl https://loopling.ai/v1/models
 
 Each of these answers `400` before anything is charged, with a sentence that says what to send instead.
 
-- **No reference video or audio.** `reference_video_urls` and `reference_audio_urls` are refused: images only. For those, use PixVerse V7 ([pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api)), Seedance 2.5, HappyWan or MAGI-2.
+- **No reference video or audio.** `reference_video_urls` and `reference_audio_urls` are refused: images only. For those, use PixVerse V7 ([pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api)), Wan 3.0 ([wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api)), Seedance 2.5, HappyWan or MAGI-2.
 - **No last frame.** `last_frame_url` is refused: a first frame alone.
 - **No first frame beside reference images.** One or the other (`conflicting_references`). To keep both, send the frame as one of `reference_image_urls`.
 - **No silent clips.** Leave `generate_audio` out: `false` is refused.
@@ -355,7 +355,7 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=muse-video-2 -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [Model page](https://loopling.ai/developers/models/wan-3.0) |
+| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api) |
 | MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
