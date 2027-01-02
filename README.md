@@ -27,6 +27,8 @@ US dollars per second of video, audio included. From [`/v1/models`](https://loop
 
 A 5-second clip: <!-- prices:start clip5 model=muse-video-2 -->$0.31 at 720p<!-- prices:end -->. A first frame or reference images cost nothing extra.
 
+What a video costs at each length, beside the official price: [Muse Video 2 API pricing](https://loopling.ai/developers/guides/muse-video-2-api-pricing).
+
 The live list, no key needed:
 
 ```bash
@@ -81,7 +83,7 @@ Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video ge
 
 ### Muse Video 2 from your own code
 
-You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
+You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`. Step by step: [Muse Video 2 API access](https://loopling.ai/developers/guides/muse-video-2-api-access).
 
 ### curl
 
